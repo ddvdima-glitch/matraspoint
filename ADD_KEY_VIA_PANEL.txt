@@ -1,0 +1,50 @@
+===========================================
+ДОБАВЛЕНИЕ SSH КЛЮЧА ЧЕРЕЗ ПАНЕЛЬ BEGET
+===========================================
+
+SSH подключение не работает, используем веб-интерфейс.
+
+ШАГ 1: Войди в панель Beget
+-------------------------------------------
+https://cp.beget.com
+Логин: infoddta_ddv
+Пароль: Ddvdima82+
+
+ШАГ 2: Открой файловый менеджер
+-------------------------------------------
+Найди раздел "Файловый менеджер" или "File Manager"
+
+ШАГ 3: Создай папку .ssh
+-------------------------------------------
+1. Перейди в корневую папку аккаунта (home)
+2. Создай папку: .ssh
+3. Установи права: 700
+
+ШАГ 4: Создай файл authorized_keys
+-------------------------------------------
+1. В папке .ssh создай файл: authorized_keys
+2. Открой файл для редактирования
+3. Вставь содержимое публичного ключа (одна строка):
+
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCw8AXifB+fAYC88eAR8LKRp0pR4pcKhs4B4kJnb41zCa4DRTRwifpHEZ77bEnFKAC5SPAvOQVfpLlBRFN+6qRkX+Dn2DvmNj7zmbKhKxH3AnD/qRB5e87YTiAErnXP1zuq9fSldu5kdTLu9T/FgofD+5r2/wpv1S2vlI+dOSLzqYeF5Rajraj3DwjpP2k+oPjCZMpxq5+nnCtK6hVb8W2N2WWL1vZ1YQSLH58a8bb8EDr3dWoyDdUjldSKaxIdWHD9PBi2K5z+xz/9aKsUV/DOGx1zZQQ+5ASya75/RKxmPpiIdQ1qLxIM529V2O99S2CyBQYA4g4hRgdzb/J1kIWZfH2YZNVjfNOQAlgpWr+mALk6+TKjgt95M7i+rVEHvCm6GyD/XXTIsFGpzA0R0GdiSlMm0jCDo3jXSflBN+SaJWxvaD1cfP/+7KGptKhs++r8LkoyBzCaMZi4Gy/rAjBkWZfUR99YH+PPEHZxt/Hd/P8+BPbYLXaV8d0hfZNvMiBqvEYCSI3b4TxpeUPLU9zP/LnOvjQFeuNla60la+YoDheRIXFdvdJXEifL9Ahpu9lm2fD5tEVH5GeC2GbsNKD1AU4dYWlQdL9pKO+kXHAa0rC2ezTBViRmKv9BpdzLTaBN7BUuLbVK0ZKwPlBH3cBI+p9otS8edO9JRnjrkcZdVw== Dmiriy@DESKTOP-VL1VCU4
+
+4. Сохрани файл
+5. Установи права: 600
+
+ШАГ 5: Проверь
+-------------------------------------------
+После этого запусти:
+.\deploy.ps1
+
+Должно работать без пароля!
+
+===========================================
+АЛЬТЕРНАТИВА: Без SSH ключа
+===========================================
+
+Если не получается добавить ключ, можно использовать
+деплой с паролем. Скрипт deploy.ps1 будет запрашивать
+пароль при каждой загрузке.
+
+===========================================
+

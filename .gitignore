@@ -1,0 +1,19 @@
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore upload scripts with passwords
+upload.ps1
+upload_scp.ps1
+upload_via_git.bat
+
+# Keep these for deployment
+!.htaccess
+

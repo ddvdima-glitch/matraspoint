@@ -1,0 +1,38 @@
+ИСПРАВЛЕНИЕ ВИДЖЕТА ЧАТА
+
+Проблема: Стили в styles.css ломают внутреннюю структуру виджета чата.
+
+РЕШЕНИЕ:
+
+1. Открой файл matraspoint/styles.css
+2. Найди строки с 1226 по 1242 (в конце файла)
+3. УДАЛИ все эти строки:
+   - /* Chat Widget Styles... */
+   - [class*="chat-widget"]...
+   - iframe[src*="widget.js"]...
+
+4. Оставь только закрывающую скобку } на строке 1224
+
+ИЛИ используй этот код для замены (вручную в редакторе):
+
+Найди и удали:
+```
+/* Chat Widget Styles - гарантируем правильное отображение виджета чата */
+/* Виджет чата должен быть в правом нижнем углу с высоким z-index */
+[class*="chat-widget"],
+[class*="chatWidget"],
+[id*="chat-widget"],
+[id*="chatWidget"] {
+    z-index: 10000 !important;
+    position: fixed !important;
+}
+
+/* Если виджет использует iframe */
+iframe[src*="widget.js"],
+iframe[src*="chat"] {
+    z-index: 10000 !important;
+    position: fixed !important;
+}
+```
+
+Виджет должен сам управлять своим позиционированием и стилями!

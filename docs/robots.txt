@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /send_email.php
+Disallow: /leads.log
+Disallow: /*.ps1$
+Disallow: /*.py$
+
+Sitemap: https://matraspoint.ru/sitemap.xml
+
+Host: matraspoint.ru
